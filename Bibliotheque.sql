@@ -40,3 +40,13 @@ AND a.nom = 'Camus'
 ORDER BY l.titre
 ;
 
+--6. L'historique des emprunts de Lova Rasoanaivo (date d'emprunt, titre, date de retour), du plus récent au plus ancien
+SELECT em.date_emprunt, l.titre, em.date_retour
+FROM emprunt em
+JOIN adherent ad ON ad.id_adherent = em.id_adherent
+JOIN exemplaire ex ON ex.id_exemplaire = em.id_exemplaire
+JOIN livre l ON l.id_livre = ex.id_livre
+WHERE ad.prenom = 'Lova'
+AND ad.nom = 'Rasoanaivo'
+ORDER BY em.date_emprunt DESC
+;
