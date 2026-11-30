@@ -29,3 +29,14 @@ WHERE e.etat = 'mauvais'
 ORDER BY c.libelle, l.titre
 ;
 
+--5. Les livres d'Albert Camus avec leur catégorie
+SELECT l.titre, c.libelle AS categorie
+FROM livre l
+JOIN categorie c ON c.id_categorie = l.id_categorie
+JOIN ecrire ec ON ec.id_livre = l.id_livre
+JOIN auteur a ON a.id_auteur = ec.id_auteur
+WHERE a.prenom = 'Albert'
+AND a.nom = 'Camus'
+ORDER BY l.titre
+;
+
