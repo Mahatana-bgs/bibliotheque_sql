@@ -59,3 +59,13 @@ WHERE p.prenom = 'Andrianina'
 AND p.nom = 'Rakotomalala'
 ORDER BY f.nom, f.prenom
 ;
+
+--8. Les livres qui n'ont jamais été empruntés, par aucun de leurs exemplaires
+SELECT l.titre
+FROM livre l
+LEFT JOIN exemplaire ex ON ex.id_livre = l.id_livre
+LEFT JOIN emprunt em ON em.id_exemplaire = ex.id_exemplaire
+GROUP BY l.id_livre, l.titre
+HAVING COUNT(em.id_exemplaire) = 0
+ORDER BY l.titre
+;
