@@ -100,3 +100,12 @@ WHERE em.date_retour > em.date_retour_prevue
 GROUP BY ad.id_adherent, ad.nom, ad.prenom
 ORDER BY nb_retards DESC, ad.nom, ad.prenom
 ;
+
+--12. Le nombre de filleuls de chaque parrain
+SELECT p.nom, p.prenom,
+COUNT(f.id_adherent) AS nb_filleuls
+FROM adherent p
+JOIN adherent f ON f.id_parrain = p.id_adherent
+GROUP BY p.id_adherent, p.nom, p.prenom
+ORDER BY nb_filleuls DESC, p.nom, p.prenom
+;
