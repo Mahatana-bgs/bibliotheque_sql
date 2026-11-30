@@ -6,3 +6,8 @@ AND l.annee_parution > 2000
 ORDER BY l.annee_parution ASC
 ;
 
+--2. Les adhérents dont l'adresse e-mail commence par la lettre m, quelle que soit la casse
+SELECT *
+FROM adherent
+WHERE email ILIKE 'm%'
+;
