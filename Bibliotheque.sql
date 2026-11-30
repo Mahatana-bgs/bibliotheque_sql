@@ -132,3 +132,16 @@ GROUP BY ad.id_adherent, ad.nom, ad.prenom
 HAVING COUNT(*) > 1
 ORDER BY nb_emprunts_en_cours DESC, ad.nom, ad.prenom
 ;
+
+--15. Pour chaque catégorie : le nombre de livres, le nombre d'exemplaires et le nombre total d'emprunts
+SELECT c.libelle AS categorie,
+COUNT(DISTINCT l.id_livre) AS nb_livres,
+COUNT(DISTINCT ex.id_exemplaire) AS nb_exemplaires,
+COUNT(em.id_emprunt) AS nb_emprunts
+FROM categorie c
+LEFT JOIN livre l ON l.id_categorie = c.id_categorie
+LEFT JOIN exemplaire ex ON ex.id_livre = l.id_livre
+LEFT JOIN emprunt em ON em.id_exemplaire = ex.id_exemplaire
+GROUP BY c.id_categorie, c.libelle
+ORDER BY c.libelle
+;
