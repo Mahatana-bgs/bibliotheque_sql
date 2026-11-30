@@ -121,3 +121,14 @@ WHERE em.date_retour IS NOT NULL
 GROUP BY c.id_categorie, c.libelle
 ORDER BY c.libelle
 ;
+
+--14. Les adhérents qui ont actuellement plus d'un emprunt en cours
+SELECT ad.nom, ad.prenom,
+COUNT(*) AS nb_emprunts_en_cours
+FROM adherent ad
+JOIN emprunt em ON em.id_adherent = ad.id_adherent
+WHERE em.date_retour IS NULL
+GROUP BY ad.id_adherent, ad.nom, ad.prenom
+HAVING COUNT(*) > 1
+ORDER BY nb_emprunts_en_cours DESC, ad.nom, ad.prenom
+;
