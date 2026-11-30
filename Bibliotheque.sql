@@ -50,3 +50,12 @@ WHERE ad.prenom = 'Lova'
 AND ad.nom = 'Rasoanaivo'
 ORDER BY em.date_emprunt DESC
 ;
+
+--7. Les filleuls d'Andrianina Rakotomalala
+SELECT f.nom, f.prenom
+FROM adherent f
+JOIN adherent p ON p.id_adherent = f.id_parrain
+WHERE p.prenom = 'Andrianina'
+AND p.nom = 'Rakotomalala'
+ORDER BY f.nom, f.prenom
+;
