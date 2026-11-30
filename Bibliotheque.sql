@@ -19,3 +19,13 @@ WHERE date_emprunt >= '2026-10-01'
 AND date_emprunt < '2026-11-01'
 ORDER BY date_emprunt ASC
 ;
+
+--4. Pour chaque exemplaire en mauvais état : son code-barres, le titre du livre et sa catégorie
+SELECT e.code_barre, l.titre, c.libelle AS categorie
+FROM exemplaire e
+JOIN livre l ON l.id_livre = e.id_livre
+JOIN categorie c ON c.id_categorie = l.id_categorie
+WHERE e.etat = 'mauvais'
+ORDER BY c.libelle, l.titre
+;
+
