@@ -109,3 +109,15 @@ JOIN adherent f ON f.id_parrain = p.id_adherent
 GROUP BY p.id_adherent, p.nom, p.prenom
 ORDER BY nb_filleuls DESC, p.nom, p.prenom
 ;
+
+--13. La durée moyenne des emprunts rendus, par catégorie, arrondie à une décimale
+SELECT c.libelle AS categorie,
+ROUND(AVG(em.date_retour - em.date_emprunt), 1) AS duree_moyenne_jours
+FROM emprunt em
+JOIN exemplaire ex ON ex.id_exemplaire = em.id_exemplaire
+JOIN livre l ON l.id_livre = ex.id_livre
+JOIN categorie c ON c.id_categorie = l.id_categorie
+WHERE em.date_retour IS NOT NULL
+GROUP BY c.id_categorie, c.libelle
+ORDER BY c.libelle
+;
