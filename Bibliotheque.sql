@@ -69,3 +69,12 @@ GROUP BY l.id_livre, l.titre
 HAVING COUNT(em.id_exemplaire) = 0
 ORDER BY l.titre
 ;
+
+--9. Les auteurs qui ont écrit ou co-écrit au moins deux livres, avec leur nombre de livres
+SELECT a.prenom,a.nom,
+COUNT(DISTINCT ec.id_livre) AS nb_livres
+FROM auteur a
+JOIN ecrire ec ON ec.id_auteur = a.id_auteur
+GROUP BY a.id_auteur, a.prenom, a.nom
+HAVING COUNT(DISTINCT ec.id_livre) >= 2
+ORDER BY nb_livres DESC, a.nom, a.prenom;
